@@ -16,7 +16,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.conditions import IfCondition, UnlessCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 
@@ -80,10 +80,49 @@ def generate_launch_description():
         condition=UnlessCondition(gz_gui),
     )
 
+    # Get URDF via xacro
+    robot_urdf = Command(
+        [
+            PathJoinSubstitution([FindExecutable(name='xacro')]),
+            ' ',
+            PathJoinSubstitution(
+                [
+                    FindPackageShare('open_manipulator_pro_description'),
+                    'urdf',
+                    ['open_manipulator_pro', '.urdf.xacro'],
+                ]
+            ),
+        ]
+    )
+
+    robot_state_publisher = Node(
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        output='screen',
+        parameters=[{'robot_description': robot_urdf}],
+    )
+
+    # Robot spawner in Gazebo.
+    # This node indirectly uses the robot_urdf parsed here,
+    # through the topic /robot_description
+    gazebo_spawner = Node(
+        package='ros_gz_sim',
+        executable='create',
+        output='log',
+        arguments=[
+            '-topic',
+            '/robot_description',
+            '-z',
+            '-25',
+        ],
+    )
+
     nodes = [
         gazebosim,
         gazebosim_headless,
         rviz,
+        robot_state_publisher,
+        gazebo_spawner,
     ]
 
     return LaunchDescription(declared_arguments + nodes)
