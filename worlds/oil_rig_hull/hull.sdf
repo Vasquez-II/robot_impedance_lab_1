@@ -25,15 +25,7 @@
           </cylinder>
         </geometry>
         <material>
-          <!--ambient>${color}</ambient-->
           <diffuse>1.0 0.8 0.0 1.0</diffuse>
-          <!--specular>0.8 0.8 0.8 1.0</specular> 
-            <pbr>
-                <metal>
-                    <metalness>1.0</metalness>
-                    <roughness>0.75</roughness>
-                </metal>
-            </pbr-->
         </material>
       </visual>
       <collision name="d1_col">
@@ -54,15 +46,7 @@
           </cylinder>
         </geometry>
         <material>
-          <!--ambient>${color}</ambient-->
           <diffuse>0.6 0.6 0.6 1</diffuse>
-          <!--specular>0.8 0.8 0.8 1.0</specular> 
-            <pbr>
-                <metal>
-                    <metalness>1.0</metalness>
-                    <roughness>0.75</roughness>
-                </metal>
-            </pbr-->
         </material>
       </visual>
       <collision name="d2_col">
@@ -83,15 +67,7 @@
           </cylinder>
         </geometry>
         <material>
-          <!--ambient>${color}</ambient-->
           <diffuse>0.6 0.6 0.6 1</diffuse>
-          <!--specular>0.8 0.8 0.8 1.0</specular> 
-            <pbr>
-                <metal>
-                    <metalness>1.0</metalness>
-                    <roughness>0.75</roughness>
-                </metal>
-            </pbr-->
         </material>
       </visual>
       <collision name="d3_col">
@@ -112,15 +88,7 @@
           </cylinder>
         </geometry>
         <material>
-          <!--ambient>${color}</ambient-->
           <diffuse>0.6 0.6 0.6 1</diffuse>
-          <!--specular>0.8 0.8 0.8 1.0</specular> 
-            <pbr>
-                <metal>
-                    <metalness>1.0</metalness>
-                    <roughness>0.75</roughness>
-                </metal>
-            </pbr-->
         </material>
       </visual>
       <collision name="d4_col">
@@ -141,15 +109,7 @@
           </cylinder>
         </geometry>
         <material>
-          <!--ambient>${color}</ambient-->
           <diffuse>0.6 0.6 0.6 1</diffuse>
-          <!--specular>0.8 0.8 0.8 1.0</specular> 
-            <pbr>
-                <metal>
-                    <metalness>1.0</metalness>
-                    <roughness>0.75</roughness>
-                </metal>
-            </pbr-->
         </material>
       </visual>
       <collision name="d5_col">
@@ -170,15 +130,7 @@
           </cylinder>
         </geometry>
         <material>
-          <!--ambient>${color}</ambient-->
           <diffuse>0.6 0.6 0.6 1</diffuse>
-          <!--specular>0.8 0.8 0.8 1.0</specular> 
-            <pbr>
-                <metal>
-                    <metalness>1.0</metalness>
-                    <roughness>0.75</roughness>
-                </metal>
-            </pbr-->
         </material>
       </visual>
       <collision name="d6_col">
@@ -199,15 +151,7 @@
           </cylinder>
         </geometry>
         <material>
-          <!--ambient>${color}</ambient-->
           <diffuse>0.6 0.6 0.6 1</diffuse>
-          <!--specular>0.8 0.8 0.8 1.0</specular> 
-            <pbr>
-                <metal>
-                    <metalness>1.0</metalness>
-                    <roughness>0.75</roughness>
-                </metal>
-            </pbr-->
         </material>
       </visual>
       <collision name="abr_1_col">
@@ -286,6 +230,33 @@
           <diffuse>0.6 0.45 0.15 1</diffuse>
         </material>
       </visual>
+      <collision name="abr_5_col">
+        <pose>2.3529999999999998 0 25.0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>4.7059999999999995 1.6 0.2</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="abr_5_vis">
+        <pose>2.3529999999999998 0 25.0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>4.7059999999999995 1.6 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <diffuse>0.6 0.45 0.15 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="hull_contact_sensor" type="contact">
+        <always_on>true</always_on>
+        <update_rate>250</update_rate>
+        <contact>
+          <collision>leg_col</collision>
+          <topic>/hull_contact_sensor</topic>
+        </contact>
+      </sensor>
     </link>
   </model>
 </sdf>

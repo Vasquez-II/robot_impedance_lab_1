@@ -37,7 +37,7 @@
     <include>
       <!--uri>model://oil_rig_hull</uri-->
       <uri>/home/gabrielasantiago/robot_lab/src/robot_impedance_lab_1/worlds/oil_rig_hull</uri>
-      <pose>6.0 0 -25.0 0 0 0</pose>
+      <pose>5.6 -0.6 -25.0 0 0 45</pose>
     </include>
   
     
@@ -94,7 +94,7 @@
       <pose>0 0 -25.0 0 0 0</pose>
     </model>
     <model name='support'>
-      <pose>0.6 0.0 -24.8 0 0 0</pose>
+      <pose>1.0 0.0 -24.8 0 0 0</pose>
       <link name='support_link'>
         <inertial auto='true'/>
         <collision name='support_collision'>

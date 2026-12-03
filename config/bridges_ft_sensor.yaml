@@ -18,3 +18,10 @@
   subscriber_queue: 5
   publisher_queue: 5
   direction: GZ_TO_ROS
+- ros_topic_name: "/hull_contact_sensor"
+  gz_topic_name: "/hull_contact_sensor"
+  ros_type_name: "ros_gz_interfaces/msg/Contacts"
+  gz_type_name: "gz.msgs.Contacts"
+  subscriber_queue: 5
+  publisher_queue: 5
+  direction: GZ_TO_ROS

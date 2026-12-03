@@ -49,6 +49,7 @@ def generate_launch_description():
         [this_package_share, 'worlds', [LaunchConfiguration('world'), '.sdf']]
     )
     rviz_config = PathJoinSubstitution([this_package_share, 'config', 'rviz2.rviz'])
+    bridges = PathJoinSubstitution([this_package_share, 'config', 'bridges_ft_sensor.yaml'])
 
     # gazebo
     gazebosim = IncludeLaunchDescription(
@@ -112,9 +113,19 @@ def generate_launch_description():
         arguments=[
             '-topic',
             '/robot_description',
+            '-x',
+            '1.0',
             '-z',
-            '-25',
+            '-24.6',
         ],
+    )
+
+    # ROS-Gazebo bridges
+    gazebo_bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        parameters=[{'config_file': bridges}],
+        output='screen',
     )
 
     nodes = [
@@ -123,6 +134,7 @@ def generate_launch_description():
         rviz,
         robot_state_publisher,
         gazebo_spawner,
+        gazebo_bridge
     ]
 
     return LaunchDescription(declared_arguments + nodes)
